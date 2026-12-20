@@ -34,6 +34,14 @@ class DemoTests(unittest.TestCase):
             self.assertEqual(result["queue"], queue)
             self.assertTrue(result["requires_approval"])
 
+    def test_total_price(self):
+        for basket, amount in [("1 indigo scarf and 1 canvas tote", "₹1,050"),
+                               ("1 tote", "₹490"), ("2 totes", "₹900")]:
+            result = assistant.answer(f"What is the total price of {basket}?")
+            self.assertEqual(result["answer"], amount + " including delivery")
+            self.assertIn("P01", result["source"]["ids"])
+        self.assertIsNone(assistant.answer("Total price of 2 totes and a hat")["source"])
+
     def test_sources(self):
         client = TestClient(assistant.app)
         for text, expected in [("What is the delivery fee?", "P01"),

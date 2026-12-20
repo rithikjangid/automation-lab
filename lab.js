@@ -42,7 +42,7 @@ const samples = orders ? {
   Tracking:'Please track my order', Pricing:'What is the price of a scarf?',
   'Mixed request':'I want a refund and a bulk discount', Other:'Please update my email address'
 } : {
-  'Delivery fee':'What is the delivery fee?', 'Tote price':'How much is the canvas tote?',
+  'Delivery fee':'What is the delivery fee?', 'Total price':'What is the total price of 1 indigo scarf and 1 canvas tote?',
   'Scarf care':'How do I wash my scarf?', Unsupported:'Is there a warranty?'
 };
 function selectSample(value) {
@@ -144,11 +144,12 @@ function render(run) {
     run.label = source ? source.title : 'Ask support';
     show(run.label,output.answer);
     if (source) {
+      for (const line of output.breakdown || []) add(result, 'p', line);
       metric('Handbook reference',source.id);
       if (source.passage !== output.answer) add(result,'p',source.passage);
-      action(tools,'View source',()=> {
+      for (const ref of source.ids || [source.id]) action(tools,source.ids ? 'View ' + ref : 'View source',()=> {
         $('#book').open = true;
-        $('#search').value = source.id;
+        $('#search').value = ref;
         $('#search').dispatchEvent(new Event('input'));
         $('#book').scrollIntoView({block:'nearest'});
       });
