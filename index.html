@@ -2,6 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Automation Lab · Rithik Jangid</title>
+<meta name="theme-color" content="#f4f6fc">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfolio-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+</script>
 <style>
 *{box-sizing:border-box}body{background:#f4f6fc;color:#142643;margin:0;font:16px/1.55 system-ui,sans-serif}main{width:min(1110px,91%);margin:32px auto}
 header{display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:650}
@@ -13,8 +17,23 @@ b,small{color:var(--accent);font-weight:700}h2{font-size:26px;letter-spacing:-.0
 small{margin-top:auto}article a{margin-top:24px;background:var(--accent);color:white;text-decoration:none;border-radius:10px;padding:12px 18px;font-weight:600;display:flex;justify-content:space-between}
 article a:hover{filter:brightness(1.15)}footer{font-size:14px;color:#53627c}footer a{color:inherit}
 @media(max-width:830px){.grid{grid-template-columns:1fr;margin:22px 0}h1{margin-top:50px}h2{margin:12px 0}}
+/* Matches the portfolio and all three demos. */
+:root[data-theme=dark]{color-scheme:dark} :root[data-theme=dark] body{background:#0c1323;color:#eaf0fc}
+:root[data-theme=dark] header a,:root[data-theme=dark] h1 span{color:#b0c2ff}
+:root[data-theme=dark] p,:root[data-theme=dark] footer{color:#b4c1d6}
+:root[data-theme=dark] article{background:#151f31;border-color:#35445d;--accent:#b0c2ff}
+:root[data-theme=dark] article:nth-child(2){--accent:#d7baff}
+:root[data-theme=dark] article:nth-child(3){--accent:#9ae7d4}
+:root[data-theme=dark] article a{color:#14243a}
+header{flex-wrap:wrap}.header-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle{background:transparent;border:1px solid #8595b0;color:inherit;border-radius:10px;padding:10px 12px;min-height:44px;font:600 14px system-ui;cursor:pointer}
+:focus-visible{outline:3px solid #ed9b3f;outline-offset:3px}
+article{min-width:0}article a{min-height:48px}
+:root.theme-ready body,:root.theme-ready article,:root.theme-ready a,:root.theme-ready .theme-toggle{transition:color .32s,background-color .32s,border-color .32s}
+@media(max-width:480px){main{width:calc(100% - 32px);margin:18px auto}header{gap:8px;font-size:14px}.header-actions{gap:8px}.theme-toggle{padding:8px 10px;font-size:13px}h1{font-size:clamp(38px,10vw,52px);margin-top:38px}main>p{font-size:16px}article{padding:20px}.grid{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style></head>
-<body><main><header>Rithik Jangid <a href="https://rithikjangid.github.io/">Portfolio ↗</a></header>
+<body><main><header>Rithik Jangid <span class="header-actions"><a href="https://rithikjangid.github.io/">Portfolio ↗</a><button type="button" class="theme-toggle" id="theme-toggle">◐ Dark</button></span></header>
 <h1>Automation lab<span>.</span></h1>
 <p>Try three Python apps for a sample shop. Change an input, see the result and inspect what the API returned.</p>
 <div class="grid">
@@ -23,6 +42,24 @@ article a:hover{filter:brightness(1.15)}footer{font-size:14px;color:#53627c}foot
 <article><b>03 &nbsp; / &nbsp; Handbook</b><h2>Ask about a policy</h2><p>Search the handbook, verify cited passages and test how the assistant handles unanswered questions.</p><small>FastAPI · TF-IDF retrieval</small><a href="assistant.html">Ask a question <span>→</span></a></article>
 </div>
 <footer id="notice">The first visit downloads Python packages. Allow time on mobile data. Use sample information only. Orders reset on reload.</footer></main><script>
+  (() => {
+    const key = 'rj-portfolio-theme', root = document.documentElement, toggle = document.querySelector('#theme-toggle');
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    let pref; try { pref = localStorage.getItem(key); } catch {}
+    const apply = () => {
+      const dark = pref === 'dark' || (pref !== 'light' && system.matches);
+      root.dataset.theme = dark ? 'dark' : 'light';
+      toggle.textContent = dark ? '☀ Light' : '◐ Dark';
+      toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      toggle.setAttribute('aria-pressed', String(dark));
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#0c1323' : '#f4f6fc';
+    };
+    toggle.onclick = () => { pref = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(key, pref); } catch {} apply(); };
+    system.addEventListener('change', apply);
+    window.addEventListener('storage', e => { if (e.key === key) { pref = e.newValue; apply(); } });
+    apply();
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('theme-ready')));
+  })();
   // Reuse the descriptions from the last successful browser capture.
   fetch('https://raw.githubusercontent.com/rithikjangid/automation-lab/portfolio-previews/captures/summaries.json')
     .then(response => response.ok ? response.json() : {})
