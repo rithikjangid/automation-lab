@@ -27,3 +27,9 @@ server.py provides the same three forms and network endpoints on one Python host
 The last 50 checks on each page can be reopened or exported to JSON. Exports include the inputs and any edited drafts. Use only fictional data.
 
 Run `python -m unittest test_lab` after installing the dependencies to check the Python API behavior behind these scenarios.
+
+## Automatic portfolio previews
+
+Every push to main runs Portfolio previews. It loads the three real apps locally in Chrome and publishes screenshots and the intro paragraphs from the demo pages to the separate portfolio-previews branch. Keep your public demo URLs unchanged. Update the intro paragraph in each demo when its purpose changes. The portfolio reads those summaries and images automatically. LinkedIn uses stable workflow covers and direct links.
+
+If you change form selectors or sample order, update capture.py as well. For a failed refresh, check the Actions log and rerun the workflow when ready. Failed builds leave previous images intact.

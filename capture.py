@@ -11,7 +11,7 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler)
 Thread(target=server.serve_forever, daemon=True).start()
 summaries = {}
 with sync_playwright() as pw:
-    browser = pw.chromium.launch()
+    browser = pw.chromium.launch(channel="chrome")
     page = browser.new_page(viewport={"width": 1348, "height": 1180})
     for name, button in [("orders", "#batch"), ("routing", "#submit"), ("assistant", "#examples button:nth-child(2)")]:
         page.goto(f"http://127.0.0.1:{server.server_port}/{name}.html")
