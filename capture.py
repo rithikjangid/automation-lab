@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         page.mouse.move(0, 0)
         page.evaluate("document.fonts.ready")
         rect = page.locator(".grid").bounding_box()
-        page.screenshot(path=out / (name + ".jpg"), quality=91,
+        page.screenshot(path=out / (name + ".jpg"), type="jpeg", quality=91,
                         clip=dict(x=rect["x"]-30,y=0,width=rect["width"]+60,
                                   height=rect["y"]+rect["height"]+20))
     browser.close()
