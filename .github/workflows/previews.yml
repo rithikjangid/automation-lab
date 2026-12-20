@@ -1,49 +1,85 @@
-name: Portfolio previews
+name: Sync projects and refresh portfolio
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 concurrency:
   group: portfolio-previews
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   capture:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
+      - name: Import public demo files
+        id: sync
+        run: |
+          set -eu
+          python sync_projects.py
+          mkdir -p bundle/demo
+          cp {orders,routing,assistant}.{html,py,css,js} *-workflow.json examples.csv shop.txt bundle/demo/
+          git add -- {orders,routing,assistant}.{html,py,css,js} *-workflow.json examples.csv shop.txt
+          if ! git diff --cached --quiet || [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            echo "publish=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate all demos in Chrome
+        if: steps.sync.outputs.publish == 'yes'
+        run: |
           python -m pip install playwright==1.51.0
           python capture.py
+          mv captures bundle/
       - uses: actions/upload-artifact@v4
+        if: steps.sync.outputs.publish == 'yes'
         with:
-          name: captures
-          path: captures/
+          name: verified-projects
+          path: bundle/
           retention-days: 1
   publish:
     needs: capture
+    if: needs.capture.outputs.publish == 'yes'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: captures
-          path: captures
-      - run: |
+          name: verified-projects
+          path: bundle
+      - name: Publish verified demo files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           set -eu
-          if git ls-remote --exit-code origin refs/heads/portfolio-previews; then
-            git fetch origin portfolio-previews
-            git switch -c portfolio-previews FETCH_HEAD
-          else
-            git switch --orphan portfolio-previews
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for file in {orders,routing,assistant}.{html,py,css,js} {orders,routing,assistant}-workflow.json examples.csv shop.txt; do
+            cp "bundle/demo/$file" "$file"
+            git add -- "$file"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync verified demos from individual projects"
+            git push origin HEAD:main
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi
+      - name: Publish matching portfolio screenshots and summaries
+        run: |
+          set -eu
+          git fetch origin portfolio-previews
+          git switch -c portfolio-previews FETCH_HEAD
+          cp bundle/captures/{orders,routing,assistant}.jpg bundle/captures/summaries.json captures/
           git add captures/orders.jpg captures/assistant.jpg captures/routing.jpg captures/summaries.json
           git diff --cached --quiet && exit 0
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh portfolio previews for $GITHUB_SHA"
+          git commit -m "Update screenshots and summaries from verified projects"
           git push origin HEAD:portfolio-previews

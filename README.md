@@ -28,8 +28,10 @@ The last 50 checks on each page can be reopened or exported to JSON. Exports inc
 
 Run `python -m unittest test_lab` after installing the dependencies to check the Python API behavior behind these scenarios.
 
-## Automatic portfolio previews
+## Automatic project sync
 
-Every push to main runs Portfolio previews. It loads the three real apps locally in Chrome and publishes screenshots and the intro paragraphs from the demo pages to the separate portfolio-previews branch. Keep your public demo URLs unchanged. Update the intro paragraph in each demo when its purpose changes. The portfolio reads those summaries and images automatically. LinkedIn uses stable workflow covers and direct links.
+Edit the individual repositories linked above. On each repo's main branch, app.py supplies the Python API, index.html supplies the demo page and its introductory paragraph, project.js supplies browser interactions and project.css supplies styles. The importer also reads the order-workflow.json or workflow.json download, examples.csv for routing and shop.md for the assistant.
 
-If you change form selectors or sample order, update capture.py as well. For a failed refresh, check the Actions log and rerun the workflow when ready. Failed builds leave previous images intact.
+The workflow checks every 30 minutes at :13 and :43 UTC. To run immediately, open Actions → Sync projects and refresh portfolio → Run workflow on main. Chrome exercises all three demos before the publish job copies approved files to Lab main and screenshots and summaries to portfolio-previews. A failed browser validation leaves both branches unchanged. Check the Actions log on failure and rerun after fixing the source. Keep the public URLs unchanged.
+
+Generated files in the Lab are overwritten on sync. Edit those in their individual repository. Shared Python loading, server hosting and the lab home page remain here. Preserve the standalone markers, API routes and demo selectors. New files, dependencies, routes or structural changes need matching changes to sync_projects.py, engine.js, server.py or capture.py. Tests, documentation, secrets and unrelated files are never imported. LinkedIn has stable covers and direct URLs. Its text is independent of this workflow.

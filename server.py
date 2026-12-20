@@ -69,7 +69,7 @@ def ask_api(data: assistant.Question):
 @app.get("/", include_in_schema=False)
 @app.get("/{name}", include_in_schema=False)
 def page(name: str = "index.html"):
-    if name in {"client.js", "lab.js", "lab.css", "shop.txt"} or name in {"orders-workflow.json", "routing-workflow.json", "assistant-workflow.json"}:
+    if re.fullmatch(r"(orders|routing|assistant)\.(js|css)", name) or name in {"client.js", "lab.js", "lab.css", "shop.txt"} or name in {"orders-workflow.json", "routing-workflow.json", "assistant-workflow.json"}:
         return FileResponse(ROOT / name)
     if name not in {"index.html", "orders.html", "routing.html", "assistant.html"}:
         raise HTTPException(404)

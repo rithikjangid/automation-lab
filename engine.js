@@ -1,7 +1,7 @@
 const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/';
 const project = new URL(self.location).searchParams.get('project');
 const asset = async file => {
- const response=await fetch(file);
+ const response=await fetch(file, {cache:'no-cache'});
  if(!response.ok) throw new Error('Failed to load '+file);
  return response.text();
 };
@@ -13,7 +13,7 @@ async function prepare(){
  await runtime.loadPackage(['fastapi',project==='orders'?'sqlite3':'scikit-learn']);
  const file={routing:'examples.csv',assistant:'shop.txt'}[project];
  if(file) runtime.FS.writeFile('/home/pyodide/'+file,await asset(file));
- const source=await asset(project+'.py?v=4');
+ const source=await asset(project+'.py');
  runtime.FS.writeFile('/home/pyodide/service.py',source);
  postMessage({status:'Preparing the API…'});
  await runtime.runPythonAsync(`

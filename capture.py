@@ -23,6 +23,7 @@ with sync_playwright() as pw:
         if name == "orders":
             assert page.locator("#history .row").count() == 6
         assert "interrupted" not in page.locator("#result").inner_text().lower()
+        assert page.locator("#history .row strong").first.inner_text() != "Request rejected"
         summaries[name] = page.locator(".hero p").inner_text()
         page.mouse.move(0, 0)
         page.evaluate("document.fonts.ready")
