@@ -13,7 +13,7 @@ async function prepare(){
  await runtime.loadPackage(['fastapi',project==='orders'?'sqlite3':'scikit-learn']);
  const file={routing:'examples.csv',assistant:'shop.txt'}[project];
  if(file) runtime.FS.writeFile('/home/pyodide/'+file,await asset(file));
- const source=await asset(project+'.py');
+ const source=await asset(project+'.py?v=4');
  runtime.FS.writeFile('/home/pyodide/service.py',source);
  postMessage({status:'Preparing the API…'});
  await runtime.runPythonAsync(`

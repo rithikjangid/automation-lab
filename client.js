@@ -19,7 +19,7 @@ let worker;
 if(document.body.dataset.engine==='server'){
  ready('Ready · Python server');
 }else{
- worker=new Worker('engine.js?project='+base);
+ worker=new Worker('engine.js?v=4&project='+base);
  worker.onerror=fail;
  worker.onmessage=({data})=>{
   if(data.ready)return ready('Ready · Python in this tab');
