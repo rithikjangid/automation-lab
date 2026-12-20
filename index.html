@@ -32,14 +32,39 @@ article{min-width:0}article a{min-height:48px}
 :root.theme-ready body,:root.theme-ready article,:root.theme-ready a,:root.theme-ready .theme-toggle{transition:color .32s,background-color .32s,border-color .32s}
 @media(max-width:480px){main{width:calc(100% - 32px);margin:18px auto}header{gap:8px;font-size:14px}.header-actions{gap:8px}.theme-toggle{padding:8px 10px;font-size:13px}h1{font-size:clamp(38px,10vw,52px);margin-top:38px}main>p{font-size:16px}article{padding:20px}.grid{gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+/* Screenshots and actionable walkthroughs. */
+main{width:min(1160px,92%)}header{padding-bottom:18px;border-bottom:1px solid #dfe5ef}
+:root[data-theme=dark] header{border-color:#35445d}
+h1{margin:clamp(42px,7vh,86px) 0 14px}main>p{max-width:720px}
+.grid{gap:18px;margin-top:36px}
+article{padding:0;overflow:hidden;box-shadow:0 10px 26px #182a4810;transition:transform .36s ease,box-shadow .36s,border-color .36s}
+article:hover{transform:translateY(-4px);box-shadow:0 15px 32px #182a4820;border-color:var(--accent)}
+.preview{padding:12px 12px 0;aspect-ratio:1.6;overflow:hidden;background:color-mix(in srgb,var(--accent) 10%,white)}
+:root[data-theme=dark] .preview{background:color-mix(in srgb,var(--accent) 16%,#101b2d)}
+.preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:10px 10px 0 0;box-shadow:0 3px 12px #0002;transition:transform .4s ease}
+article:hover img{transform:scale(1.025)}
+.card-body{display:flex;flex-direction:column;flex:1;padding:22px}
+.card-body small{margin:0;font-size:.75rem;letter-spacing:.02em}
+.card-body h2{font-size:clamp(22px,2.05vw,27px);line-height:1.18;margin:9px 0 12px}
+.card-body p{margin-bottom:15px;font-size:.96rem;line-height:1.6}
+.sample{margin-top:auto;display:grid;gap:3px;background:color-mix(in srgb,var(--accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:10px;padding:11px 12px;font-size:.88rem}
+.sample b{font-size:.75rem}
+.card-links{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;margin-top:16px}
+.card-links a{margin:0;padding:11px 12px;font-size:.9rem;align-items:center;gap:8px;min-height:46px}
+.card-links .source{color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:transparent}
+:root[data-theme=dark] .card-links .source{color:var(--accent)}
+@media(max-width:830px){.grid{grid-template-columns:1fr;max-width:580px;margin:22px auto 28px}.card-body{padding:20px}.preview{aspect-ratio:1.7}}
+@media(max-width:480px){.grid{gap:14px}.card-body{padding:17px}.preview{padding:9px 9px 0}.card-links a{font-size:.83rem;padding:10px}.card-body h2{font-size:23px}}
+@media(hover:none),(pointer:coarse){article:hover,article:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){article:hover,article:hover img{transform:none}}
 </style></head>
 <body><main><header>Rithik Jangid <span class="header-actions"><a href="https://rithikjangid.github.io/">Portfolio ↗</a><button type="button" class="theme-toggle" id="theme-toggle">◐ Dark</button></span></header>
 <h1>Automation lab<span>.</span></h1>
-<p>Try three Python apps for a sample shop. Change an input, see the result and inspect what the API returned.</p>
+<p>Explore three interactive Python applications for a fictional shop. Run sample inputs, examine decisions and inspect the API responses — directly in your browser.</p>
 <div class="grid">
-<article><b>01 &nbsp; / &nbsp; Orders</b><h2>Check delivery fees</h2><p>Audit six sample orders, identify fee errors and inspect duplicate and conflicting requests.</p><small>FastAPI · SQLite</small><a href="orders.html">Verify an order <span>→</span></a></article>
-<article><b>02 &nbsp; / &nbsp; Support</b><h2>Route an enquiry</h2><p>Compare similarity scores, edit a suggested reply and approve it or escalate for review.</p><small>FastAPI · scikit-learn</small><a href="routing.html">Route a message <span>→</span></a></article>
-<article><b>03 &nbsp; / &nbsp; Handbook</b><h2>Ask about a policy</h2><p>Search the handbook, verify cited passages and test how the assistant handles unanswered questions.</p><small>FastAPI · TF-IDF retrieval</small><a href="assistant.html">Ask a question <span>→</span></a></article>
+<article><div class="preview"><img src="https://raw.githubusercontent.com/rithikjangid/automation-lab/portfolio-previews/captures/orders.jpg" onerror="this.onerror=null;this.src='https://rithikjangid.github.io/order-audit.jpg'" alt="Actual order-audit demo" loading="lazy"></div><div class="card-body"><small>FastAPI · SQLite</small><h2>Order verification</h2><p>Audit six sample orders, identify fee errors and inspect duplicate and conflicting requests.</p><div class="sample"><b>Try this</b><span>Audit 6 sample orders</span></div><div class="card-links"><a href="orders.html">Open demo <span>→</span></a><a class="source" href="https://github.com/rithikjangid/automated-order-verification">Source ↗</a></div></div></article>
+<article><div class="preview"><img src="https://raw.githubusercontent.com/rithikjangid/automation-lab/portfolio-previews/captures/routing.jpg" onerror="this.onerror=null;this.src='https://rithikjangid.github.io/enquiry-draft.jpg'" alt="Actual enquiry-routing demo" loading="lazy"></div><div class="card-body"><small>FastAPI · scikit-learn</small><h2>Customer enquiry automation</h2><p>Compare similarity scores, edit a suggested reply and approve it or escalate for review.</p><div class="sample"><b>Try this</b><span>Tracking or mixed request</span></div><div class="card-links"><a href="routing.html">Open demo <span>→</span></a><a class="source" href="https://github.com/rithikjangid/customer-enquiry-automation">Source ↗</a></div></div></article>
+<article><div class="preview"><img src="https://raw.githubusercontent.com/rithikjangid/automation-lab/portfolio-previews/captures/assistant.jpg" onerror="this.onerror=null;this.src='https://rithikjangid.github.io/policy-total.jpg'" alt="Actual product and policy assistant demo" loading="lazy"></div><div class="card-body"><small>FastAPI · TF-IDF retrieval</small><h2>Product &amp; policy assistant</h2><p>Search the handbook, verify cited passages and test how the assistant handles unanswered questions.</p><div class="sample"><b>Try this</b><span>Total price or source lookup</span></div><div class="card-links"><a href="assistant.html">Open demo <span>→</span></a><a class="source" href="https://github.com/rithikjangid/product-policy-assistant">Source ↗</a></div></div></article>
 </div>
 <footer id="notice">The first visit downloads Python packages. Allow time on mobile data. Use sample information only. Orders reset on reload.</footer></main><script>
   (() => {
