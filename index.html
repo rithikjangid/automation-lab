@@ -22,4 +22,18 @@ article a:hover{filter:brightness(1.15)}footer{font-size:14px;color:#53627c}foot
 <article><b>02 &nbsp; / &nbsp; Support</b><h2>Route an enquiry</h2><p>Compare similarity scores, edit a suggested reply and approve it or escalate for review.</p><small>FastAPI · scikit-learn</small><a href="routing.html">Route a message <span>→</span></a></article>
 <article><b>03 &nbsp; / &nbsp; Handbook</b><h2>Ask about a policy</h2><p>Search the handbook, verify cited passages and test how the assistant handles unanswered questions.</p><small>FastAPI · TF-IDF retrieval</small><a href="assistant.html">Ask a question <span>→</span></a></article>
 </div>
-<footer id="notice">The first visit downloads Python packages. Allow time on mobile data. Use sample information only. Orders reset on reload.</footer></main></body></html>
+<footer id="notice">The first visit downloads Python packages. Allow time on mobile data. Use sample information only. Orders reset on reload.</footer></main><script>
+  // Reuse the descriptions from the last successful browser capture.
+  fetch('https://raw.githubusercontent.com/rithikjangid/automation-lab/portfolio-previews/captures/summaries.json')
+    .then(response => response.ok ? response.json() : {})
+    .then(summaries => {
+      for (const card of document.querySelectorAll('article')) {
+        const key = card.querySelector('a').getAttribute('href').split('.')[0];
+        if (typeof summaries[key] === 'string' && summaries[key].trim()) {
+          card.querySelector('p').textContent = summaries[key];
+        }
+      }
+    })
+    .catch(() => {}); // Keep the built-in descriptions if the network is offline.
+</script>
+</body></html>
