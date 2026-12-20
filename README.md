@@ -17,3 +17,13 @@ Sample input stays in the tab. Use a modern browser and allow the initial runtim
 ## Optional server mode
 
 server.py provides the same three forms and network endpoints on one Python host. It uses a temporary SQLite database and isolates sample orders with a one-hour HTTPS cookie. The free Render blueprint is included as configuration. Use only sample inputs. To run the downloadable workflows separately, replace the local address in each HTTP Request node with the deployed API origin, retain the path and preserve the session cookie for retries. Do not expose a public n8n editor.
+
+## Demo walkthrough
+
+- **Orders** — Select **Audit 6 sample orders**. Four unique orders include three fee errors totalling ₹120 in absolute discrepancies. An exact retry is ignored, and the last changed request returns HTTP 409. Clear removes visible history only. It does not reset SQLite.
+- **Enquiries** — Route a tracking message, edit its reply and approve the draft locally. Compare it with a mixed request. Similarity bars show match strength, not probabilities. Approval and escalation are simulated in this tab. Nothing is sent.
+- **Handbook** — Ask about scarf care, follow the source to S03 and search for returns. An unsupported warranty question should prompt a handoff.
+
+The last 50 checks on each page can be reopened or exported to JSON. Exports include the inputs and any edited drafts. Use only fictional data.
+
+Run `python -m unittest test_lab` after installing the dependencies to check the Python API behavior behind these scenarios.
