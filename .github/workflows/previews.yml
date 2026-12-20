@@ -1,0 +1,50 @@
+name: Portfolio previews
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: portfolio-previews
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python capture.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: captures/
+          retention-days: 1
+  publish:
+    needs: capture
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: captures
+          path: captures
+      - run: |
+          set -eu
+          if git ls-remote --exit-code origin refs/heads/portfolio-previews; then
+            git fetch origin portfolio-previews
+            git switch -c portfolio-previews FETCH_HEAD
+          else
+            git switch --orphan portfolio-previews
+          fi
+          git add captures/orders.jpg captures/assistant.jpg captures/routing.jpg captures/summaries.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh portfolio previews for $GITHUB_SHA"
+          git push origin HEAD:portfolio-previews
