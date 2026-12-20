@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation Lab · Rithik Jangid</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6fc;color:#142643;margin:0;font:16px/1.55 system-ui,sans-serif}main{width:min(1110px,91%);margin:32px auto}
+header{display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:650}
+header a{color:#294fc8;text-decoration:none}h1{font-size:clamp(42px,7vw,78px);letter-spacing:-.07em;line-height:1.1;margin:9vh 0 15px}h1 span{color:#274de0}
+p{color:#53627c;margin:0 0 24px}main>p{max-width:670px;font-size:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:45px 0 28px}
+article{display:flex;flex-direction:column;background:white;border:1px solid #e0e5f0;border-radius:20px;padding:26px;--accent:#234acb}
+article:nth-child(2){--accent:#7244ae}article:nth-child(3){--accent:#066254}
+b,small{color:var(--accent);font-weight:700}h2{font-size:26px;letter-spacing:-.045em;line-height:1.18;margin:22px 0 14px}
+small{margin-top:auto}article a{margin-top:24px;background:var(--accent);color:white;text-decoration:none;border-radius:10px;padding:12px 18px;font-weight:600;display:flex;justify-content:space-between}
+article a:hover{filter:brightness(1.15)}footer{font-size:14px;color:#53627c}footer a{color:inherit}
+@media(max-width:830px){.grid{grid-template-columns:1fr;margin:22px 0}h1{margin-top:50px}h2{margin:12px 0}}
+</style></head>
+<body><main><header>Rithik Jangid <a href="https://rithikjangid.github.io/">Portfolio ↗</a></header>
+<h1>Automation lab<span>.</span></h1>
+<p>Try three Python apps for a sample shop. Change an input, see the result and inspect what the API returned.</p>
+<div class="grid">
+<article><b>01 &nbsp; / &nbsp; Orders</b><h2>Check delivery fees</h2><p>Test an overcharge, send the same order twice, then change the amount to see how conflicts are handled.</p><small>FastAPI · SQLite</small><a href="orders.html">Verify an order <span>→</span></a></article>
+<article><b>02 &nbsp; / &nbsp; Support</b><h2>Route an enquiry</h2><p>Compare a simple tracking request with a mixed request that needs a person to review it.</p><small>FastAPI · scikit-learn</small><a href="routing.html">Route a message <span>→</span></a></article>
+<article><b>03 &nbsp; / &nbsp; Handbook</b><h2>Ask about a policy</h2><p>Find a product price or care instructions. See the source, then ask about a missing warranty policy.</p><small>FastAPI · TF-IDF retrieval</small><a href="assistant.html">Ask a question <span>→</span></a></article>
+</div>
+<footer id="notice">The first visit downloads Python packages. Allow time on mobile data. Use sample information only. Orders reset on reload.</footer></main></body></html>
